@@ -8,7 +8,7 @@
 
 ## 📋 背景
 
-用户需要在现有 `tfs2018-integration` skill 基础上，新增日常工作项处理功能：
+用户需要在现有 `ai-tfs-integration` skill 基础上，新增日常工作项处理功能：
 - 检查需求是否有自测报告
 - 分析软质单
 
@@ -20,7 +20,7 @@
 
 ```
 skills/
-├── tfs2018-integration/          # 核心：TFS 集成层（基础设施）
+├── ai-tfs-integration/          # 核心：TFS 集成层（基础设施）
 │   ├── tools/tfs-client.mjs      # TFS 客户端（可被其他 skill 引用）
 │   └── SKILL.md                  # 基础查询、工作项获取等通用功能
 │
@@ -41,7 +41,7 @@ skills/
 
 | 原则 | 分析 | 结论 |
 |------|------|------|
-| **单一职责 (SRP)** | tfs2018-integration 专注于 TFS 集成；质量检查是业务领域逻辑 | ✅ 分离 |
+| **单一职责 (SRP)** | ai-tfs-integration 专注于 TFS 集成；质量检查是业务领域逻辑 | ✅ 分离 |
 | **开放封闭 (OCP)** | 扩展新功能不应修改核心集成层 | ✅ 新 skill |
 | **依赖倒置 (DIP)** | 业务层依赖 TFS 抽象，而非具体实现 | ✅ 共享 TFS Client |
 | **内聚性** | 质量检查功能内部高度相关 | ✅ 独立 skill |
@@ -51,10 +51,10 @@ skills/
 
 ## 🔄 方案对比
 
-### 方案 A：扩展 tfs2018-integration
+### 方案 A：扩展 ai-tfs-integration
 
 ```javascript
-skills/tfs2018-integration/
+skills/ai-tfs-integration/
 ├── tools/
 │   ├── tfs-client.mjs
 │   ├── auto-assign-workitems.mjs  # 已有
@@ -77,7 +77,7 @@ skills/tfs2018-integration/
 ### 方案 B：新建 skill（推荐）✅
 
 ```javascript
-skills/tfs2018-integration/        # 核心：TFS 集成
+skills/ai-tfs-integration/        # 核心：TFS 集成
 ├── tools/tfs-client.mjs           # 可被其他 skill 引用
 └── SKILL.md                        # 通用 TFS 操作
 
@@ -93,7 +93,7 @@ skills/workitem-qa/                 # 新建：工作项质量检查
 - ✅ 职责清晰分离
 - ✅ 每个 skill 有独立的触发关键词
 - ✅ 可独立演进和测试
-- ✅ 复用 tfs2018-integration 的 TFS Client
+- ✅ 复用 ai-tfs-integration 的 TFS Client
 - ✅ 符合微服务/微内核架构思想
 
 **缺点：**
@@ -104,7 +104,7 @@ skills/workitem-qa/                 # 新建：工作项质量检查
 
 ## 🎨 Skill 职责划分
 
-### tfs2018-integration（基础设施层）
+### ai-tfs-integration（基础设施层）
 
 **职责**：TFS 2018 系统的通用集成功能
 
@@ -138,7 +138,7 @@ skills/workitem-qa/                 # 新建：工作项质量检查
 - 自测报告、质量检查、软质分析、QA、测试、自测
 
 **依赖**：
-- 引用 `tfs2018-integration/tools/tfs-client.mjs`
+- 引用 `ai-tfs-integration/tools/tfs-client.mjs`
 
 ---
 
@@ -150,7 +150,7 @@ skills/workitem-qa/                 # 新建：工作项质量检查
 
 ```javascript
 // skills/workitem-qa/tools/check-selftest-report.mjs
-import TFSClient from '../../tfs2018-integration/tools/tfs-client.mjs';
+import TFSClient from '../../ai-tfs-integration/tools/tfs-client.mjs';
 
 async function checkSelfTestReport(requirementId) {
   const client = new TFSClient();
@@ -177,7 +177,7 @@ async function checkSelfTestReport(requirementId) {
 
 ```javascript
 // skills/shared/tfs-wrapper.mjs
-import TFSClient from '../tfs2018-integration/tools/tfs-client.mjs';
+import TFSClient from '../ai-tfs-integration/tools/tfs-client.mjs';
 
 export { TFSClient };
 
@@ -216,11 +216,11 @@ export async function getRequirementWithTests(requirementId) {
 }
 ```
 
-**注意**：TFS Client 通过相对路径引用，无需将 tfs2018-integration 作为依赖。
+**注意**：TFS Client 通过相对路径引用，无需将 ai-tfs-integration 作为依赖。
 
 ### 3. Skill 触发设计
 
-#### tfs2018-integration 触发
+#### ai-tfs-integration 触发
 
 ```yaml
 触发关键词:
@@ -321,10 +321,10 @@ description: |
 
 ## 📦 依赖
 
-本技能依赖 `tfs2018-integration` 的 TFS Client：
+本技能依赖 `ai-tfs-integration` 的 TFS Client：
 
 \`\`\`javascript
-import TFSClient from '../../tfs2018-integration/tools/tfs-client.mjs';
+import TFSClient from '../../ai-tfs-integration/tools/tfs-client.mjs';
 \`\`\`
 ```
 
@@ -352,7 +352,7 @@ mkdir -p skills/workitem-qa/config
 
 ```javascript
 // tools/check-selftest-report.mjs
-import TFSClient from '../../tfs2018-integration/tools/tfs-client.mjs';
+import TFSClient from '../../ai-tfs-integration/tools/tfs-client.mjs';
 ```
 
 ### 第四步：测试复用
@@ -371,7 +371,7 @@ node tools/check-selftest-report.mjs 12345
 
 | 层次 | Skill | 职责 |
 |------|-------|------|
-| **基础设施层** | tfs2018-integration | TFS 系统集成、通用查询 |
+| **基础设施层** | ai-tfs-integration | TFS 系统集成、通用查询 |
 | **业务领域层** | workitem-qa | 质量检查业务工作流 |
 | **共享层** | shared/（可选） | 通用抽象和工具 |
 
@@ -389,7 +389,7 @@ node tools/check-selftest-report.mjs 12345
 
 ```
 skills/
-├── tfs2018-integration/     # 核心：TFS 集成
+├── ai-tfs-integration/     # 核心：TFS 集成
 ├── workitem-qa/             # 质量检查
 ├── workitem-planning/        # 计划管理（新增）
 ├── workitem-reporting/       # 报表生成（新增）
@@ -397,7 +397,7 @@ skills/
 ```
 
 每个业务 skill 都可以：
-- 引用 tfs2018-integration 的 TFS Client
+- 引用 ai-tfs-integration 的 TFS Client
 - 定义自己的触发关键词
 - 实现特定的业务逻辑
 - 独立演进和维护

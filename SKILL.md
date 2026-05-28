@@ -693,10 +693,10 @@ Microsoft.VSTS.Common.Priority - 优先级 (1, 2, 3)
 
 ```bash
 # Add user content
-skill-creator add-skill --pwd "./tfs2018-integration" --title "Title" --content "Content"
+skill-creator add-skill --pwd "./ai-tfs-integration" --title "Title" --content "Content"
 
 # Search documentation
-skill-creator search-skill --pwd "./tfs2018-integration" "query"
+skill-creator search-skill --pwd "./ai-tfs-integration" "query"
 ```
 
 ## User Skills
