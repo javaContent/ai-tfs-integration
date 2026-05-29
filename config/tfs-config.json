@@ -1,6 +1,0 @@
-{
-  "_comment": "This is a template configuration file. Rename to tfs-config.json and fill in your PAT token.",
-  "serverUrl": "http://tfs2018-web.winning.com.cn:8080/tfs/WN_HIS",
-  "pat": "lbpue7u72x4jceuzag2ax6unav6zxnvpzcgdur4bphehb75vygnq",
-  "defaultCollection": "WN_HIS"
-}
