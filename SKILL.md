@@ -596,7 +596,7 @@ console.log(`找到 ${tasks.length} 个任务`);
 ### 创建工作项
 
 ```javascript
-async function createTask(project, title, description, assignedTo) {
+async function createTask(project, title, description, assignedTo, parentWorkItemId = null) {
   const witApi = await connection.getWorkItemTrackingApi();
   const document = [
     { op: 'add', path: '/fields/System.Title', value: title },
@@ -604,6 +604,18 @@ async function createTask(project, title, description, assignedTo) {
     { op: 'add', path: '/fields/System.AssignedTo', value: assignedTo || '' },
     { op: 'add', path: '/fields/Microsoft.VSTS.Common.Priority', value: '2' },
   ];
+  // 设置父工作项关联（父子层级关系）
+  if (parentWorkItemId) {
+    const parentUrl = `${tfsBaseUrl}/${collection}/${project}/_apis/wit/workItems/${parentWorkItemId}`;
+    document.push({
+      op: 'add',
+      path: '/relations/-',
+      value: {
+        rel: 'System.LinkTypes.Hierarchy-Reverse',
+        url: parentUrl,
+      },
+    });
+  }
   return await witApi.createWorkItem(null, document, project, 'Task');
 }
 ```
